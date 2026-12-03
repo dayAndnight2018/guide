@@ -13,6 +13,7 @@ const state = {
     confirmDelKey: null, // 待确认删除
     showAdd: false,      // 添加表单（含预填）
     addPrefill: { alt: '', src: '' },
+    addFocusSrc: false,  // 打开添加表单时焦点是否落在地址框
     newCatOpen: false,   // 新建分类输入框
     filter: '',
     diff: { add: 0, del: 0, mod: 0 },
@@ -205,7 +206,8 @@ function renderAddForm() {
         '<div class="btns" style="align-items:center"><button class="btn" data-action="add-cancel">取消</button>' +
         '<button class="btn primary" data-action="add-ok">添加</button></div></div>';
     $('list').parentNode.insertBefore(div, $('list'));
-    $('addAlt').focus();
+    if (state.addFocusSrc) $('addSrc').focus();
+    else $('addAlt').focus();
 }
 
 function renderStat() {
@@ -395,6 +397,7 @@ document.addEventListener('click', (e) => {
                 alt: (state.currentTab && state.currentTab.title || '').trim().slice(0, 40),
                 src: state.currentTab && state.currentTab.url || '',
             };
+            state.addFocusSrc = false;
             render();
             break;
         case 'add-ok': doAdd(); break;
@@ -440,6 +443,14 @@ $('btnAdd').addEventListener('click', () => {
         alt: ((state.currentTab && state.currentTab.title) || '').trim().slice(0, 40),
         src: (state.currentTab && state.currentTab.url) || '',
     };
+    state.addFocusSrc = false;
+    render();
+});
+
+$('btnAddNew').addEventListener('click', () => {
+    state.showAdd = true;
+    state.addPrefill = { alt: '', src: '' };
+    state.addFocusSrc = true;
     render();
 });
 

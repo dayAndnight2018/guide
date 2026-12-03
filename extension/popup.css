@@ -106,11 +106,13 @@ body {
 /* ---------- 工具栏 ---------- */
 .toolbar {
     display: flex;
+    flex-wrap: wrap;
     gap: 6px;
     padding: 0 12px 8px;
 }
 .toolbar input {
     flex: 1;
+    min-width: 130px;
     padding: 5px 10px;
     border: 1px solid var(--line);
     border-radius: 8px;
