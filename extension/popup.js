@@ -189,6 +189,16 @@ function renderList() {
     }).join('');
 }
 
+// 表单打开期间其它操作（新建分类/编辑/移动/删除）会触发全量重绘，重建前把已输入内容同步回 state，避免丢字
+function syncAddForm() {
+    if (!state.showAdd || !$('addForm')) return;
+    state.addPrefill = { alt: $('addAlt').value, src: $('addSrc').value };
+    const ae = document.activeElement;
+    if (ae && (ae.id === 'addAlt' || ae.id === 'addSrc')) {
+        state.addFocusSrc = ae.id === 'addSrc';
+    }
+}
+
 function renderAddForm() {
     const old = $('addForm');
     if (old) old.remove();
@@ -238,6 +248,7 @@ function doNewCat() {
     state.activeNum = num;
     state.newCatOpen = false;
     markDiff('mod');
+    syncAddForm();
     render();
 }
 
@@ -282,6 +293,7 @@ function doEditOk(groupNum, idx) {
     }
     state.editKey = null;
     markDiff('mod');
+    syncAddForm();
     render();
 }
 
@@ -299,6 +311,7 @@ function doMove(groupNum, idx, targetNum) {
     to.data.push({ src: item.src, alt: item.alt });
     state.moveKey = null;
     markDiff('mod');
+    syncAddForm();
     render(); // 留在当前分类，方便继续移动其它条目
     const t = state.tabs.find((x) => x.num === targetNum);
     toast('已移动到「' + (t ? t.title : targetNum) + '」（未保存到文件）', 'ok');
@@ -311,6 +324,7 @@ function doDel(groupNum, idx) {
     group.data.splice(idx, 1);
     state.confirmDelKey = null;
     markDiff('del');
+    syncAddForm();
     render();
 }
 
