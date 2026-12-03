@@ -46,6 +46,7 @@ let guideTabGroupListData = [
 			{"src":"https://pdai.tech","alt":"JAVA 全栈"},
 			{"src":"https://dayAndnight2018.github.io/career-exam","alt":"事业单位"},
 			{"src":"https://www.javacn.site/interview/basic","alt":"javacn"},
+			{"src":"https://dayandnight2018.github.io/career-article","alt":"article"},
 		]
 	},
 	{
